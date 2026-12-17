@@ -1000,13 +1000,37 @@ button {
 }
 
 @media print {
-  body > *:not(#print-area) {
+  .topbar,
+  .no-print,
+  .flash-banner,
+  .toast-container,
+  .modal-backdrop {
     display: none !important;
   }
-  #print-area {
-    display: block !important;
-    padding: 0;
-    color: #000;
+
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+
+  .main-wrap {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .card {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    background: #FFFFFF !important;
+  }
+
+  .receipt-box {
+    max-width: 360px;
+    margin: 0 auto;
+    border: 1px dashed #666666 !important;
+    color: #000000 !important;
   }
 }
 

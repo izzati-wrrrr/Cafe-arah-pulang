@@ -22,6 +22,10 @@ class CafeArahPulangTest extends TestCase
 
     public function test_t01_login_benar_dan_salah_serta_redirect_peran(): void
     {
+        $loginPage = $this->get('/');
+        $loginPage->assertOk();
+        $loginPage->assertDontSee('Akun Demo');
+
         $bad = $this->post('/login', ['username' => 'owner', 'password' => 'salah']);
         $bad->assertSessionHasErrors('username');
         $this->assertGuest();
@@ -120,6 +124,11 @@ class CafeArahPulangTest extends TestCase
         $paidRes->assertRedirect(route('transaksi.struk', $trx));
         $this->assertSame(8000, $trx->kembalian);
         $this->assertSame('dibayar', $order->fresh()->status);
+
+        $strukPage = $this->actingAs($kasir)->get(route('transaksi.struk', $trx));
+        $strukPage->assertOk();
+        $strukPage->assertSee($trx->no_transaksi);
+        $strukPage->assertSee('Nasi Goreng');
 
         // T-05: Ubah / batalkan pesanan yang sudah dibayar ditolak (AB-04)
         $editPaid = $this->actingAs($waiter)->put(route('pesanan.update', $order), [

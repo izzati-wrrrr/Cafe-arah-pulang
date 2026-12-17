@@ -9,6 +9,7 @@
       <div class="page-subtitle">Ringkasan pembayaran yang tercatat permanen</div>
     </div>
     <div style="display:flex;gap:0.5rem;">
+      <a href="{{ route('pembayaran.index') }}" class="btn btn-secondary btn-sm" style="text-decoration:none;">Pembayaran</a>
       <a href="{{ route('riwayat.index') }}" class="btn btn-secondary btn-sm" style="text-decoration:none;">Riwayat</a>
       <button type="button" class="btn btn-primary btn-sm" onclick="window.print()">🖨 Cetak Struk</button>
     </div>

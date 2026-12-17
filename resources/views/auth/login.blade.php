@@ -25,24 +25,6 @@
       </div>
       <button class="btn btn-primary" type="submit">Masuk ke Sistem</button>
     </form>
-
-    <div class="demo-box">
-      <div class="demo-box-title">Akun Demo Cepat (Klik untuk mengisi)</div>
-      <div class="demo-grid">
-        <button type="button" class="demo-chip" onclick="fillDemo('waiter','waiter123')">Waiter</button>
-        <button type="button" class="demo-chip" onclick="fillDemo('kasir','kasir123')">Kasir</button>
-        <button type="button" class="demo-chip" onclick="fillDemo('owner','owner123')">Owner</button>
-      </div>
-    </div>
   </div>
 </div>
 @endsection
-
-@push('scripts')
-<script>
-function fillDemo(user, pass) {
-  document.getElementById('login-username').value = user;
-  document.getElementById('login-password').value = pass;
-}
-</script>
-@endpush
